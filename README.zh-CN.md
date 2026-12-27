@@ -15,7 +15,10 @@
 | [Cursor](https://cursor.com/docs/context/skills) | `python3 install.py cursor` | `~/.cursor/skills/piton` |
 | [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `python3 install.py copilot` | `~/.copilot/skills/piton` |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `python3 install.py gemini` | `~/.gemini/skills/piton` |
+| [Pi](https://pi.dev/docs/latest/skills) | `python3 install.py pi` | `~/.pi/agent/skills/piton` |
 | [OpenCode](https://opencode.ai/docs/skills/) | `python3 install.py opencode` | `~/.config/opencode/skills/piton` |
+
+Pi 支持通过 `PI_CODING_AGENT_DIR` 指定安装目录。若使用 `--agent-dir` 启动 Pi，请在安装时将该环境变量设为同一路径。在已打开的会话中执行 `/reload`，然后试试 `/skill:piton 只查询等待中的任务，不做变更`。
 
 加上 `--dry-run` 可以预览目标路径。安装脚本会读取 Codex 的 `CODEX_HOME` 和 OpenCode 的 `XDG_CONFIG_HOME`，遇到已有目录会停止。手动安装时，将整个 `skills/piton` 目录复制到目标位置。如果客户端已经从其他位置加载了该技能，无需重复安装。
 

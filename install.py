@@ -11,8 +11,12 @@ targets = {
     "claude": home / ".claude",
     "cursor": home / ".cursor",
     "copilot": home / ".copilot",
+    "pi": Path(
+        os.environ.get("PI_CODING_AGENT_DIR") or home / ".pi" / "agent"
+    ).expanduser(),
     "gemini": home / ".gemini",
-    "opencode": Path(os.environ.get("XDG_CONFIG_HOME") or home / ".config") / "opencode",
+    "opencode": Path(os.environ.get("XDG_CONFIG_HOME") or home / ".config")
+    / "opencode",
 }
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("agent", choices=targets)

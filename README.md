@@ -15,7 +15,10 @@ Clone this repository with an authorized account. From its root, run one command
 | [Cursor](https://cursor.com/docs/context/skills) | `python3 install.py cursor` | `~/.cursor/skills/piton` |
 | [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `python3 install.py copilot` | `~/.copilot/skills/piton` |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `python3 install.py gemini` | `~/.gemini/skills/piton` |
+| [Pi](https://pi.dev/docs/latest/skills) | `python3 install.py pi` | `~/.pi/agent/skills/piton` |
 | [OpenCode](https://opencode.ai/docs/skills/) | `python3 install.py opencode` | `~/.config/opencode/skills/piton` |
+
+Pi uses `PI_CODING_AGENT_DIR` when set. If you launch Pi with `--agent-dir`, set that same directory when installing. In a running session, use `/reload`, then try `/skill:piton Inspect waiting runs without making changes`.
 
 Add `--dry-run` to preview the path. The installer respects `CODEX_HOME` and OpenCode’s `XDG_CONFIG_HOME`. It refuses to overwrite existing installations. To install manually, copy the entire `skills/piton` folder to the destination. Avoid duplicate installations if your agent already discovers it elsewhere.
 
