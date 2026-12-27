@@ -6,7 +6,7 @@
 
 ## 安装
 
-在项目目录中运行以下命令，按提示选择 Agent。安装需要 Git 和带有 npx 的 Node.js。仓库为私有时，请确保本机 Git 有访问权限。
+在项目目录中运行以下命令，按提示选择 Agent。安装需要 Git 和带有 npx 的 Node.js。
 
 ```sh
 npx skills add pitonflow/skills
@@ -41,3 +41,7 @@ npx skills add pitonflow/skills -g -a pi
 ## 变更运行
 
 使用 **workflow** 密钥执行已获授权的变更。只读密钥可以预览，无法执行变更。启动、发送信号、取消和重放默认只预览。实际执行时需要同时提供 `--apply` 和预期的 `--workspace` UUID。执行前核对目标和可能触发的外部操作。预览不会锁定运行状态，也不能保证执行成功。
+
+## 许可证
+
+[MIT](LICENSE)

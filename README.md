@@ -6,7 +6,7 @@ Use an AI agent to investigate [Piton](https://pitonflow.com) runs, check worker
 
 ## Install
 
-Run this from your project and select an agent when prompted. You need Git and Node.js with npx. For a private repository, Git must have access to the repository.
+Run this from your project and select an agent when prompted. You need Git and Node.js with npx.
 
 ```sh
 npx skills add pitonflow/skills
@@ -41,3 +41,7 @@ Set `PITON_API_KEY` in the agent process environment using a dedicated workspace
 ## Changes to runs
 
 Apply authorized changes with a **workflow** key. A read-only key can preview changes but cannot apply them. The helper previews starts, signals, cancellations and replays by default. Applying an action requires both `--apply` and the expected `--workspace` UUID. Review the target and any external side effects before applying a change. A preview does not reserve the run or guarantee that the action will succeed.
+
+## License
+
+[MIT](LICENSE)
