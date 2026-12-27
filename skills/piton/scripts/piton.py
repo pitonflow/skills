@@ -10,6 +10,11 @@ from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from uuid import UUID
 
+if __package__:
+    from . import piton_limits as limits
+else:
+    import piton_limits as limits
+
 
 API_ORIGIN = "https://pitonflow.com"
 
@@ -109,12 +114,21 @@ def read_json():
         fail("Expected valid JSON on stdin.")
 
 
+def check_text(field, value, maximum):
+    if value is not None and len(value) > maximum:
+        fail(f"{field} exceeds limit of {maximum} Unicode code points.")
+    if value is not None and not limits.valid_text(field, value):
+        fail(f"{field} contains unsupported characters")
+
+
 def main(a):
     if a.op in ("workflows", "workers"):
         return api(a.op)
     if a.op == "runs":
-        if not 1 <= a.limit <= 200 or a.offset < 0:
-            fail("Use limit 1..200 and offset >= 0.")
+        check_text("type", a.type, limits.TYPE)
+        check_text("search", a.search, limits.SEARCH)
+        if not 1 <= a.limit <= limits.LIMIT or a.offset < 0:
+            fail(f"Use limit 1..{limits.LIMIT} and offset >= 0.")
         return api(
             "runs?"
             + urlencode(
@@ -123,6 +137,9 @@ def main(a):
         )
     body = {}
     if a.op == "start":
+        check_text("type", a.type, limits.TYPE)
+        check_text("workflow_key", a.key, limits.WORKFLOW_KEY)
+        check_text("version", a.version, limits.VERSION)
         if not a.key.strip():
             fail("Supply a stable nonempty workflow key.")
         defs = api("workflows")["items"]
@@ -141,6 +158,10 @@ def main(a):
         if a.version:
             body["version"] = a.version
     else:
+        if a.op == "signal":
+            check_text("signal_id", a.id, limits.SIGNAL_ID)
+            check_text("signal_type", a.signal_type, limits.SIGNAL_TYPE)
+            check_text("wait_key", a.wait_key, limits.WAIT_KEY)
         route = "runs/" + str(a.run_id)
         detail = api(route)
         run = detail["run"]
