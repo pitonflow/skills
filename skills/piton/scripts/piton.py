@@ -6,9 +6,12 @@ import json
 import os
 import sys
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from uuid import UUID
+
+
+API_ORIGIN = "https://pitonflow.com"
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -20,24 +23,12 @@ def fail(text):
     raise SystemExit(text)
 
 
-def origin():
-    url = os.environ.get("PITON_URL", "https://pitonflow.com").rstrip("/")
-    p = urlsplit(url)
-    if not p.hostname or p.username is not None or p.path or p.query or p.fragment:
-        fail("PITON_URL must be a bare origin without credentials.")
-    if p.scheme != "https" and not (
-        p.scheme == "http" and p.hostname in ("localhost", "127.0.0.1", "::1")
-    ):
-        fail("Use HTTPS or a loopback HTTP endpoint.")
-    return url
-
-
 def api(path, body=None):
     key = os.environ.get("PITON_API_KEY", "").strip()
     if not key:
         fail("Configure PITON_API_KEY in the local environment.")
     request = Request(
-        origin() + "/api/v1/" + path,
+        API_ORIGIN + "/api/v1/" + path,
         data=None if body is None else json.dumps(body, allow_nan=False).encode(),
         headers={
             "Authorization": "Bearer " + key,
@@ -80,7 +71,7 @@ def arguments():
             p.add_argument(
                 "--details",
                 action="store_true",
-                help="Include inputs, outputs and checkpoints",
+                help="Include inputs, outputs, resume data, checkpoints and historical errors",
             )
             continue
         p.add_argument(
@@ -158,8 +149,10 @@ def main(a):
                 for field in ("input", "output", "resume"):
                     run.pop(field, None)
                 for step in run.get("steps") or []:
-                    for field in ("checkpoint", "resume"):
+                    for field in ("checkpoint", "resume", "error"):
                         step.pop(field, None)
+                for attempt in detail.get("attempts") or []:
+                    attempt.pop("error_message", None)
             return detail
         workspace = run["workspace_id"]
         path = route + "/" + a.op
@@ -190,7 +183,7 @@ def main(a):
     if not a.apply:
         return {
             "preview": True,
-            "origin": origin(),
+            "origin": API_ORIGIN,
             "workspace": workspace,
             "action": path,
             "parameters": {

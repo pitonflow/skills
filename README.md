@@ -34,7 +34,7 @@ The [Skills CLI](https://github.com/vercel-labs/skills) handles installation. To
 
 ## First query
 
-Set `PITON_API_KEY` in the agent process environment using a dedicated workspace key. Choose **workflow** (default) for agents that start, control or execute workflows. Choose **read** for monitoring alone. Both can access run inputs and outputs. The skill does not need **admin**. Keep credentials out of prompts and source control. The default endpoint is `https://pitonflow.com`. Set `PITON_URL` only when targeting a trusted alternative with its own key.
+Set `PITON_API_KEY` in the agent process environment using a dedicated workspace key. Choose **workflow** (default) for agents that start, control or execute workflows. Choose **read** for monitoring alone. Both can access run inputs and outputs. The skill does not need **admin**. Keep credentials out of prompts and source control. The skill connects only to `https://pitonflow.com`.
 
 > Use the Piton skill to list the latest failed runs and explain which steps failed. Do not change anything.
 

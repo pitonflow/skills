@@ -34,7 +34,7 @@ npx skills add pitonflow/skills -g -a pi
 
 ## 首次查询
 
-在 Agent 进程的环境变量 `PITON_API_KEY` 中配置目标工作空间专用的密钥。需要启动、控制或执行工作流时使用默认的 **workflow**。仅监控时选择 **read**。两者都能读取运行输入和输出。此技能无需 **admin**。不要把密钥发到聊天或提交到仓库。默认连接 `https://pitonflow.com`。切换到其他可信环境时，同时设置 `PITON_URL` 和该环境专用的密钥。
+在 Agent 进程的环境变量 `PITON_API_KEY` 中配置目标工作空间专用的密钥。需要启动、控制或执行工作流时使用默认的 **workflow**。仅监控时选择 **read**。两者都能读取运行输入和输出。此技能无需 **admin**。不要把密钥发到聊天或提交到仓库。此技能仅连接 `https://pitonflow.com`。
 
 > 用 Piton 查一下最近失败的任务，告诉我失败在哪一步。只查询，不做变更。
 
