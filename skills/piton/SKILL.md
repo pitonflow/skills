@@ -16,7 +16,7 @@ P="$SKILL_DIR/scripts/piton.py"
 python3 "$P" --help
 ```
 
-Use PITON_API_KEY from the process environment with a dedicated client key for the target workspace. This key also grants write access. If missing, ask the user to supply it securely in the local environment. Never request it in chat, print it, read credentials from another project, or put the key in files or command arguments.
+Use PITON_API_KEY from the process environment with a dedicated key for the target workspace. Use workflow (default) for agents that control or execute workflows. For monitoring alone, choose read. Both levels include run inputs and outputs. The helper never requires admin. Only apply changes with explicit authorization. Never automatically switch credentials or escalate on denial. If read is unavailable, explain the server upgrade requirement. If missing, ask the user to supply it securely in the local environment. Never request it in chat, print it, read credentials from another project, or put the key in files or command arguments.
 
 The default origin is https://pitonflow.com. Override PITON_URL only for a trusted environment explicitly selected by the user. Use an HTTPS origin or loopback HTTP, without /api. Keep production credentials out of test environments.
 
@@ -55,6 +55,6 @@ Before starting, check the definition, input constraints and existing keys. Reus
 
 ## Implement workflows
 
-Follow the installed Go or Python SDK and project tests. Find the documentation through https://pitonflow.com/llms.txt and verify HTTP contracts at https://pitonflow.com/openapi.json. Implement business logic in the application worker. Registration and execution require separate worker permissions. The helper operates on registered workflows only.
+Follow the installed Go or Python SDK and project tests. Find the documentation through https://pitonflow.com/llms.txt and verify HTTP contracts at https://pitonflow.com/openapi.json. Implement business logic in the application worker. Registration and execution require the workflow level. The helper operates on registered workflows only.
 
 Split work into retryable steps. Use business idempotency keys for external writes, durable waits for timers or callbacks, and explicit minimal checkpoints for recovery. Test restarts, duplicate events and partial failures. Do not promise automatic model context persistence or exactly-once external calls. Writing code grants no permission to deploy or start production runs.

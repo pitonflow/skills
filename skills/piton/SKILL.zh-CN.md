@@ -11,7 +11,7 @@ P="$SKILL_DIR/scripts/piton.py"
 python3 "$P" --help
 ```
 
-使用进程环境中的 PITON_API_KEY，选择目标工作空间专用的 client 密钥。它也有写权限。缺少密钥时，请用户在本地安全注入，不要让用户发到聊天里。禁止打印密钥、读取其他项目的凭据、把密钥放在参数或文件中。默认连接 https://pitonflow.com。只有用户明确指定的可信环境才能覆盖 PITON_URL，使用 HTTPS 源地址或本机回环 HTTP 地址，不带 /api。不要把生产密钥带到测试环境。
+使用进程环境中的 PITON_API_KEY，选择目标工作空间专用的密钥。需要控制或执行工作流时用默认的 workflow，仅监控时用 read。两者都可以读取运行输入与输出。脚本无需 admin。执行变更须获得明确授权。被拒绝时不要自动切换凭据或提升权限。若不支持 read，说明需要升级服务端。缺少密钥时，请用户在本地安全注入，不要让用户发到聊天里。禁止打印密钥、读取其他项目的凭据、把密钥放在参数或文件中。默认连接 https://pitonflow.com。只有用户明确指定的可信环境才能覆盖 PITON_URL，使用 HTTPS 源地址或本机回环 HTTP 地址，不带 /api。不要把生产密钥带到测试环境。
 
 ## 查询和排查
 
@@ -48,6 +48,6 @@ python3 "$P" cancel "$RUN_ID"
 
 ## 开发工作流
 
-按用户项目已安装的 Go 或 Python SDK 和现有测试编写代码。查阅 https://pitonflow.com/llms.txt 定位文档，用 https://pitonflow.com/openapi.json 核对 HTTP 契约。把业务逻辑放到应用 Worker 中，注册和执行需要单独的 worker 权限。此脚本仅操作已注册的工作流。
+按用户项目已安装的 Go 或 Python SDK 和现有测试编写代码。查阅 https://pitonflow.com/llms.txt 定位文档，用 https://pitonflow.com/openapi.json 核对 HTTP 契约。把业务逻辑放到应用 Worker 中，注册和执行需要 workflow 权限。此脚本仅操作已注册的工作流。
 
 拆分可重试步骤，给外部写入设置业务幂等键。使用持久化等待处理定时或回调，显式保存恢复所需的最小状态。测试进程重启、重复事件和部分失败。不要承诺自动保存模型上下文或保证外部调用恰好一次。编写代码不等于授权部署或触发线上运行。

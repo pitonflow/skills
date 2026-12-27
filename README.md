@@ -34,10 +34,10 @@ The [Skills CLI](https://github.com/vercel-labs/skills) handles installation. To
 
 ## First query
 
-Set `PITON_API_KEY` in the agent process environment using a dedicated **client** key for the intended workspace. Keep credentials out of prompts and source control. The default endpoint is `https://pitonflow.com`. Set `PITON_URL` only when targeting a trusted alternative with its own key.
+Set `PITON_API_KEY` in the agent process environment using a dedicated workspace key. Choose **workflow** (default) for agents that start, control or execute workflows. Choose **read** for monitoring alone. Both can access run inputs and outputs. The skill does not need **admin**. Keep credentials out of prompts and source control. The default endpoint is `https://pitonflow.com`. Set `PITON_URL` only when targeting a trusted alternative with its own key.
 
 > Use the Piton skill to list the latest failed runs and explain which steps failed. Do not change anything.
 
 ## Changes to runs
 
-The client key can also change runs. The helper previews starts, signals, cancellations and replays by default. Applying an action requires both `--apply` and the expected `--workspace` UUID. Review the target and any external side effects before applying a change. A preview does not reserve the run or guarantee that the action will succeed.
+Apply authorized changes with a **workflow** key. A read-only key can preview changes but cannot apply them. The helper previews starts, signals, cancellations and replays by default. Applying an action requires both `--apply` and the expected `--workspace` UUID. Review the target and any external side effects before applying a change. A preview does not reserve the run or guarantee that the action will succeed.
