@@ -39,7 +39,11 @@ def api(path, body=None):
     request = Request(
         origin() + "/api/v1/" + path,
         data=None if body is None else json.dumps(body, allow_nan=False).encode(),
-        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+        headers={
+            "Authorization": "Bearer " + key,
+            "Content-Type": "application/json",
+            "User-Agent": "Piton-Skill/1.0",
+        },
     )
     try:
         with build_opener(NoRedirect).open(request, timeout=20) as response:
