@@ -1,0 +1,4 @@
+interface:
+  display_name: "Piton"
+  short_description: "Inspect, start and recover Piton workflow runs"
+  default_prompt: "Use $piton to investigate failed and waiting workflows in my workspace."
